@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>عيد ميلاد سعيد إيمان</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: "Cairo", sans-serif;
+        background: url('https://i.imgur.com/7QFQF7S.jpeg');
+        background-size: cover;
+        background-repeat: repeat;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 40px;
+        font-size: 50px;
+        text-shadow: 0 0 15px #ff00ff;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #ff66ff; }
+        to { text-shadow: 0 0 25px #ffffff; }
+    }
+
+    /* حركة نزول */
+    .falling {
+        position: absolute;
+        top: -200px;
+        animation: fall 6s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { top: -200px; opacity: 0; }
+        20% { opacity: 1; }
+        100% { top: 100%; opacity: 0; }
+    }
+
+    /* لمعان */
+    .sparkle {
+        animation: sparkle 1.5s infinite alternate;
+    }
+
+    @keyframes sparkle {
+        from { filter: brightness(1); }
+        to { filter: brightness(2); }
+    }
+
+    /* قلوب تتطاير */
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        color: #ff66cc;
+        font-size: 25px;
+        animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-800px); opacity: 0; }
+    }
+
+    .message {
+        position: absolute;
+        bottom: 40px;
+        width: 100%;
+        font-size: 30px;
+        text-shadow: 0 0 10px #fff;
+        line-height: 1.7;
+    }
+
+    /* زر إعادة تشغيل الموسيقى */
+    .music-btn {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        background: #ff66cc;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 0 10px #fff;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- موسيقى -->
+<audio id="music" autoplay loop>
+    <source src="birthday-music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="document.getElementById('music').play()">تشغيل الموسيقى</button>
+
+<h1>عيد ميلاد سعيد يا إيمان 🎂✨</h1>
+
+<!-- صور كيك وكب كيك وشموع -->
+<img src="cake.png" class="falling sparkle" style="left: 20%; width: 180px;">
+<img src="cupcake.png" class="falling sparkle" style="left: 50%; width: 150px; animation-delay: 2s;">
+<img src="candle.png" class="falling sparkle" style="left: 75%; width: 120px; animation-delay: 4s;">
+
+<!-- قلوب -->
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 500);
+</script>
+
+<div class="message">
+    كل عام وأنت بخير مس إيمان الغالية  
+    <br>
+    أتمنى لكِ يوماً سعيداً مشرقاً ومكللاً بالصحة والعافية وهدأة البال  
+    <br>
+    مع أطيب الأمنيات  
+    <br>
+    مديرتك/ د. ليانا جابر
+</div>
+
+</body>
+</html>
